@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>TTS Bahasa Indonesia</title>
+    <style>
+      .btn-kembali {
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../CSS/ttsthree.css" />
+  </head>
+  <body>
+    <button class="btn-kembali" onclick="history.back()">← Kembali</button>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="hdr">
+      <div class="hdr__inner">
+        <div class="hdr__brand">
+          <span class="hdr__icon"></span>
+          <div>
+            <h1 class="hdr__title">Teka‑Teki Silang</h1>
+            <p class="hdr__sub">Bahasa Indonesia · Kata Bersilangan</p>
+          </div>
+        </div>
+        <div class="hdr__deco">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== NAMA & QUOTE ===================== -->
+    <div class="player-strip" id="playerStrip">
+      <div class="player-strip__inner">
+        <div class="pf">
+          <label class="pf__label" for="inpNama">Nama</label>
+          <input
+            id="inpNama"
+            class="pf__input"
+            type="text"
+            placeholder="Nama kamu…"
+            maxlength="30"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="pf">
+          <label class="pf__label" for="inpQuote">Quote</label>
+          <input
+            id="inpQuote"
+            class="pf__input"
+            type="text"
+            placeholder="Quote favoritmu…"
+            maxlength="70"
+            autocomplete="off"
+          />
+        </div>
+
+        <button class="btn btn--start" id="btnMulai" disabled>
+          ▶ Mulai Main
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================== HUD (muncul setelah mulai) ===================== -->
+    <div class="hud" id="hud" hidden>
+      <div class="hud__inner">
+        <div class="hs">
+          <span class="hs__lbl">⏱ Waktu</span>
+          <span class="hs__val hs__val--t" id="hudTimer">00:00</span>
+        </div>
+
+        <div class="hs">
+          <span class="hs__lbl"> Skor</span>
+          <span class="hs__val" id="hudScore">0</span>
+        </div>
+
+        <div class="hs">
+          <span class="hs__lbl"> Hint</span>
+          <span class="hs__val" id="hudHint">3</span>
+        </div>
+
+        <div class="hud__btns">
+          <button class="btn btn--hint" id="btnHint">Hint</button>
+          <button class="btn btn--cek" id="btnCek">Cek Jawaban</button>
+          <button class="btn btn--reset" id="btnReset">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== KONTEN UTAMA ===================== -->
+    <main class="main" id="mainArea" hidden>
+      <!-- PAPAN TTS -->
+      <div class="board-section">
+        <div class="board-card">
+          <!-- Grid sel diisi oleh JavaScript -->
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+
+      <!-- DAFTAR SOAL -->
+      <div class="clues" id="cluesWrap">
+        <div class="clue-col">
+          <h2 class="clue-col__ttl clue-col__ttl--a">→ Mendatar</h2>
+          <ul class="clue-list" id="listA"></ul>
+        </div>
+
+        <div class="clue-col">
+          <h2 class="clue-col__ttl clue-col__ttl--d">↓ Menurun</h2>
+          <ul class="clue-list" id="listD"></ul>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================== POPUP MENANG ===================== -->
+    <div class="overlay" id="overlay" hidden>
+      <div class="popup">
+        <div class="popup__trophy">🏆</div>
+        <h2 class="popup__title">Selamat!</h2>
+        <p class="popup__sub">Semua jawaban benar — luar biasa!</p>
+
+        <div class="popup__stats">
+          <div class="pstat">
+            <span>Pemain</span>
+            <strong id="pNama">—</strong>
+          </div>
+          <div class="pstat">
+            <span>Waktu</span>
+            <strong id="pWaktu">—</strong>
+          </div>
+          <div class="pstat">
+            <span>Skor</span>
+            <strong id="pSkor">—</strong>
+          </div>
+        </div>
+
+        <!-- Quote pemain ditampilkan di sini -->
+        <p class="popup__quote" id="pQuote"></p>
+
+        <div class="popup__btns">
+          <button class="btn btn--start" id="btnLagi">Main Lagi</button>
+          <button class="btn btn--reset" id="btnTutup">✕ Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer">
+      <p class="footer__txt">Mari berdiskusi, satukan ambisi, raih prestasi!</p>
+    </footer>
+
+    <!-- Script (di bawah body agar DOM sudah siap) -->
+    <script src="../JS/ttscoba.js"></script>
+  </body>
+</html>
